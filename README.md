@@ -1,11 +1,16 @@
-# Retrieval-and-recommendation-ml-algorithms
-Python experiments in search ranking (TF-IDF, BM25) and recommender systems (matrix factorization, collaborative filtering), implemented from scratch.
-
-
 # Retrieval and Recommendation ML Algorithms
 
 Python implementations of classic retrieval and recommendation algorithms,
 built with NumPy, SciPy and NetworkX.
+
+## Notebooks
+
+| Notebook | Covers |
+|---|---|
+| `lyrical_search_engine.ipynb` | Tokenizer, inverted index, Boolean and phrase queries |
+| `ranking_with_text_and_links.ipynb` | TF-IDF, cosine, BM25; PageRank, personalized PageRank, HITS |
+| `recsys.ipynb` | MovieLens 1M: baselines, user-user CF, matrix factorization |
+| `sequential_recsys_and_llm.ipynb` | RecBole sequential models (TransRec, FOSSIL, SASRec) and LLM recommendation tests |
 
 ## What's inside
 
@@ -25,6 +30,7 @@ built with NumPy, SciPy and NetworkX.
 - Baseline estimate (global mean + user bias + item bias)
 - User-user collaborative filtering (Pearson, 5 neighbors)
 - Matrix factorization trained with SGD and L2 regularization
+- Sequential recommenders (TransRec, FOSSIL, SASRec) via RecBole, with learning-rate and embedding-size tuning
 - Matrix factorization with learned user/item biases
 
 | Model | Test RMSE |
@@ -35,7 +41,7 @@ built with NumPy, SciPy and NetworkX.
 | Matrix factorization | ~0.900 |
 | MF + biases | ~0.873 |
 
-Numbers vary slightly between runs because the split is random.
+Numbers vary slightly between runs because the split is random (no fixed seed).
 
 ## Key takeaways
 - Adding user bias is a cheap, large gain over the plain item average.
@@ -47,11 +53,12 @@ Numbers vary slightly between runs because the split is random.
 
 ## Running it
 ```
-pip install numpy scipy pandas networkx matplotlib
+pip install numpy scipy pandas networkx matplotlib tqdm
+pip install recbole torch   # sequential_recsys_and_llm.ipynb only
 ```
 Datasets are not included: get MovieLens 1M from GroupLens, and the Genius
 lyrics data from the original source.
 
 ## Notes
-Course project work (Texas A&M,). PageRank and HITS use NetworkX;
-the search and recommender code is my own implementation.
+Texas A&M coursework (2026). PageRank and HITS use NetworkX;
+the search and recommender code is my own implementation (a few starter functions were provided and are marked in the notebooks).
