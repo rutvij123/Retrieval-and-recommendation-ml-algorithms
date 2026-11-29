@@ -1,0 +1,16 @@
+# Core (all notebooks and mf.py)
+numpy
+scipy
+pandas
+networkx
+matplotlib
+tqdm
+
+# sequential_recsys_and_llm.ipynb only
+recbole
+torch
+ray
+kmeans_pytorch
+
+# Tests
+pytest

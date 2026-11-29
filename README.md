@@ -19,6 +19,18 @@ methods they build on.
 - **Retrieval foundations:** inverted and positional indexes, TF-IDF, BM25,
   PageRank, personalized PageRank and HITS.
 
+![Results](assets/results.png)
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Matrix factorization, CF, ranking | Python, NumPy, SciPy (sparse matrices), pandas |
+| Sequential recommenders | RecBole, PyTorch |
+| Link analysis | NetworkX |
+| Plots | Matplotlib |
+| Tests | pytest |
+
 ## 1. Matrix factorization (`recsys.ipynb`)
 
 Data: MovieLens 1M, 70/30 random train/test split, RMSE on held-out ratings.
@@ -103,6 +115,35 @@ Gemini was tested on two kinds of prompts, with me as the judge.
   genre tag. BM25 and cosine handle document length differently from a raw
   TF-IDF sum, which changes the top results for multi-word queries.
 
+## Standalone implementation (`mf.py`)
+
+`mf.py` is a reusable version of the matrix factorization code from the
+notebook: one class (`MatrixFactorization`) with optional user and item biases,
+L2 regularization, prediction clipping and per-epoch validation RMSE. It works
+on (user, item, rating) arrays rather than dense matrices. Tests in `tests/`
+check that the loss decreases, that the model beats the global-mean baseline,
+that predictions stay in range, and that biases help on biased data.
+
+```
+python -m pytest tests     # runs on synthetic data, no download needed
+python mf.py               # demo: uses ratings.dat if present, else synthetic data
+```
+
+The numbers in the tables above come from the notebooks, not from `mf.py`.
+
+## Repository layout
+
+```
+mf.py                              standalone matrix factorization
+tests/test_mf.py                   unit tests for mf.py
+recsys.ipynb                       baselines, user-user CF, MF, biased MF
+sequential_recsys_and_llm.ipynb    TransRec, FOSSIL, SASRec, LLM evaluation
+ranking_with_text_and_links.ipynb  TF-IDF, BM25, PageRank, HITS
+lyrical_search_engine.ipynb        inverted index, Boolean and phrase queries
+assets/results.png                 summary figure
+requirements.txt                   dependencies
+```
+
 ## Notebooks
 
 | Notebook | Covers |
@@ -115,9 +156,12 @@ Gemini was tested on two kinds of prompts, with me as the judge.
 ## Running it
 
 ```
-pip install numpy scipy pandas networkx matplotlib tqdm
-pip install recbole torch   # sequential_recsys_and_llm.ipynb only
+pip install -r requirements.txt
 ```
+
+`recbole`, `torch`, `ray` and `kmeans_pytorch` are only needed for
+`sequential_recsys_and_llm.ipynb`. Put `ratings.dat` (MovieLens 1M) next to
+`recsys.ipynb`, and the lyrics file next to the two search notebooks.
 
 Datasets are not included: get MovieLens 1M from GroupLens (RecBole downloads
 `ml-100k` itself) and the Genius lyrics data from the original source. The
@@ -130,3 +174,7 @@ Texas A&M coursework (2026). PageRank, HITS and the sequential models use
 NetworkX and RecBole; the search and matrix factorization code is my own
 implementation (a few starter functions were provided and are marked in the
 notebooks).
+
+## License
+
+MIT, see `LICENSE`. The datasets have their own terms.
